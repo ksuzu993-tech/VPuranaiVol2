@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>診断MODシステム Vol.2｜Brain購入者限定特典</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080f;--surface:#131320;--surface2:#1a1a2e;--border:rgba(130,100,255,0.18);--border2:rgba(130,100,255,0.4);--purple:#9b87ff;--purple2:#6c5ce7;--purple-dim:rgba(155,135,255,0.1);--gold:#f0c060;--gold-dim:rgba(240,192,96,0.1);--teal:#4ecdc4;--teal-dim:rgba(78,205,196,0.1);--pink:#ff8fb1;--pink-dim:rgba(255,143,177,0.1);--ok:#1e8a4a;--text:#e8e6f4;--text2:#9990bb;--text3:#6a6488;--r:12px;--r-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.7;min-height:100vh;overflow-x:hidden;}
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 40% at 15% 15%,rgba(108,92,231,0.12) 0%,transparent 60%),radial-gradient(ellipse 50% 35% at 85% 85%,rgba(78,205,196,0.07) 0%,transparent 55%);}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px 100px;}
+header{text-align:center;padding:64px 0 48px;border-bottom:1px solid var(--border);margin-bottom:48px;}
+.badge-vip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:0.14em;color:var(--gold);background:var(--gold-dim);border:1px solid rgba(240,192,96,0.25);border-radius:99px;padding:5px 16px;margin-bottom:20px;}
+h1{font-family:'Zen Kaku Gothic New',sans-serif;font-size:clamp(26px,5vw,42px);font-weight:700;color:#fff;letter-spacing:0.05em;margin-bottom:14px;line-height:1.25;}
+h1 em{color:var(--purple);font-style:normal;}
+h1 small{display:block;font-size:clamp(13px,2.5vw,17px);color:var(--text2);font-weight:400;margin-top:10px;letter-spacing:0.02em;}
+.header-stats{display:flex;justify-content:center;gap:32px;margin-top:28px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-size:22px;font-weight:700;color:var(--purple);}
+.stat-label{font-size:11px;color:var(--text3);margin-top:2px;}
+.tutorial{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin-bottom:32px;}
+.tutorial-title{font-size:13px;font-weight:700;color:var(--purple);letter-spacing:0.08em;margin-bottom:14px;}
+.tutorial-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+.t-step{display:flex;align-items:flex-start;gap:10px;}
+.t-num{width:22px;height:22px;border-radius:50%;background:var(--purple-dim);border:1px solid rgba(155,135,255,0.3);color:var(--purple);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.t-text{font-size:12px;color:var(--text2);line-height:1.5;}
+.t-text strong{color:var(--text);display:block;font-size:12px;margin-bottom:1px;}
+.recommend-wrap{margin-bottom:32px;}
+.recommend-title{font-size:12px;font-weight:700;color:var(--text3);letter-spacing:0.08em;margin-bottom:10px;}
+.recommend-list{display:flex;flex-wrap:wrap;gap:8px;}
+.rec-btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:12px;font-weight:500;padding:7px 14px;border-radius:99px;cursor:pointer;border:1px solid var(--border2);background:var(--purple-dim);color:var(--purple);transition:background .15s,transform .1s;}
+.rec-btn:hover{background:rgba(155,135,255,0.2);}
+.rec-btn:active{transform:scale(0.97);}
+.rec-tag{font-size:10px;background:rgba(155,135,255,0.2);padding:1px 6px;border-radius:99px;margin-left:2px;}
+.sec{margin-bottom:40px;}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:4px 12px;border-radius:99px;}
+.tag-1{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(155,135,255,0.25);}
+.tag-2{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(78,205,196,0.25);}
+.tag-3{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(240,192,96,0.25);}
+.tag-4{background:var(--pink-dim);color:var(--pink);border:1px solid rgba(255,143,177,0.25);}
+.sec-title{font-size:16px;font-weight:700;color:var(--text);}
+.sec-note{font-size:12px;color:var(--text3);margin-left:auto;}
+.sec-hint{font-size:12px;color:var(--text2);margin-bottom:10px;padding:8px 12px;background:var(--surface);border-left:2px solid var(--purple);border-radius:0 var(--r-sm) var(--r-sm) 0;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 13px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;user-select:none;-webkit-tap-highlight-color:transparent;font-family:inherit;text-align:left;color:inherit;width:100%;}
+.card:hover{border-color:var(--border2);background:var(--surface2);}
+.card:active{transform:scale(0.96);}
+.card:focus-visible,.btn:focus-visible,.rec-btn:focus-visible{outline:2px solid var(--purple);outline-offset:2px;}
+.card.a1{border-color:var(--purple);background:var(--purple-dim);}
+.card.a2{border-color:var(--teal);background:var(--teal-dim);}
+.card.a3{border-color:var(--gold);background:var(--gold-dim);}
+.card.a4{border-color:var(--pink);background:var(--pink-dim);}
+.card-icon{font-size:20px;margin-bottom:5px;}
+.card-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.card.a1 .card-name{color:var(--purple);}
+.card.a2 .card-name{color:var(--teal);}
+.card.a3 .card-name{color:var(--gold);}
+.card.a4 .card-name{color:var(--pink);}
+.card-desc{font-size:11px;color:var(--text3);line-height:1.4;}
+.mod-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;}
+.mod-count{font-size:12px;color:var(--text3);}
+.mod-count span{color:var(--gold);font-weight:700;}
+hr{border:none;border-top:1px solid var(--border);margin:36px 0;}
+.out-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+.out-title{font-size:15px;font-weight:700;color:var(--text);}
+.out-sub{font-size:12px;color:var(--text3);margin-top:2px;}
+.out-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;font-size:12px;font-family:'Noto Sans JP',monospace;color:var(--text2);white-space:pre-wrap;line-height:1.9;min-height:110px;max-height:360px;overflow-y:auto;transition:border-color .2s;}
+.out-box.has{color:var(--text);border-color:var(--border2);}
+.out-box::-webkit-scrollbar{width:4px;}
+.out-box::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-family:'Noto Sans JP',sans-serif;font-weight:500;padding:9px 18px;border-radius:var(--r-sm);cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--text2);transition:background .15s,color .15s,transform .1s;}
+.btn:hover{background:var(--surface2);color:var(--text);}
+.btn:active{transform:scale(0.97);}
+.btn-sm{font-size:11px;padding:4px 12px;}
+.btn-copy{background:var(--purple);color:#fff;border-color:var(--purple);font-weight:700;padding:10px 24px;}
+.btn-copy:hover{background:var(--purple2);border-color:var(--purple2);color:#fff;}
+.btn-copy.ok{background:var(--ok);border-color:var(--ok);}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.notice{background:var(--surface);border:1px dashed var(--border2);border-radius:var(--r);padding:18px 22px;text-align:center;margin-top:40px;}
+.notice p{font-size:13px;color:var(--text2);}
+.notice small{font-size:11px;color:var(--text3);}
+footer{text-align:center;padding:32px 0 0;margin-top:32px;border-top:1px solid var(--border);font-size:12px;color:var(--text3);line-height:2;}
+@media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));}header{padding:40px 0 32px;}.tutorial-steps{grid-template-columns:1fr;}.header-stats{gap:20px;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="wrap">
+
+<header>
+  <div class="badge-vip">✦ BRAIN 購入者限定 ✦</div>
+  <h1>診断<em>MOD</em>システム Vol.2<small>テーマ12種 × モチーフ11種 × 占い9種 × 深掘りMOD22種 — 診断と占いを掛け合わせたAIを作る</small></h1>
+  <div class="header-stats">
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">診断テーマ</div></div>
+    <div class="stat"><div class="stat-num">11</div><div class="stat-label">モチーフ</div></div>
+    <div class="stat"><div class="stat-num">9</div><div class="stat-label">占い掛け合わせ</div></div>
+    <div class="stat"><div class="stat-num">22</div><div class="stat-label">深掘りMOD</div></div>
+    <div class="stat"><div class="stat-num">166億<span style="font-size:14px;">+</span></div><div class="stat-label">組み合わせ</div></div>
+  </div>
+</header>
+
+<div class="tutorial">
+  <div class="tutorial-title">🔰 使い方ガイド</div>
+  <div class="tutorial-steps">
+    <div class="t-step"><div class="t-num">1</div><div class="t-text"><strong>テーマを選ぶ</strong>恋愛・復縁・結婚・副業など12の場面から選ぶ</div></div>
+    <div class="t-step"><div class="t-num">2</div><div class="t-text"><strong>モチーフを選ぶ</strong>結果をタロット・前世・宝石など11種類のどれで出すか</div></div>
+    <div class="t-step"><div class="t-num">3</div><div class="t-text"><strong>占いとMODを重ねる</strong>掛け合わせる占いと、深掘りしたい内容を選ぶ</div></div>
+    <div class="t-step"><div class="t-num">4</div><div class="t-text"><strong>コピーして貼る</strong>Geminiでスキルを新規作成し、指示の欄に貼り付け</div></div>
+    <div class="t-step"><div class="t-num">5</div><div class="t-text"><strong>診断スタート</strong>「診断して」と話しかけ、12問に1〜4で答える</div></div>
+  </div>
+</div>
+
+<div class="recommend-wrap">
+  <div class="recommend-title">⚡ おすすめの組み合わせ — ワンタップで設定</div>
+  <div class="recommend-list">
+    <button class="rec-btn" onclick="rec(0)">💔 復縁・失恋向け<span class="rec-tag">人気No.1</span></button>
+    <button class="rec-btn" onclick="rec(1)">💕 片思い・恋愛向け<span class="rec-tag">相性も見る</span></button>
+    <button class="rec-btn" onclick="rec(2)">💍 婚活・結婚向け<span class="rec-tag">相手選びに</span></button>
+    <button class="rec-btn" onclick="rec(3)">💹 副業・起業向け<span class="rec-tag">稼ぎたい人に</span></button>
+    <button class="rec-btn" onclick="rec(4)">🔮 前世・トリセツ向け<span class="rec-tag">診断書で保存</span></button>
+    <button class="rec-btn" onclick="rec(5)">🌙 HSP・癒やし向け<span class="rec-tag">繊細な人に</span></button>
+    <button class="rec-btn" onclick="rec(6)">📱 SNSシェア向け<span class="rec-tag">投稿文つき</span></button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-head">
+    <span class="tag tag-1">STEP 1</span>
+    <span class="sec-title">診断テーマを選ぶ</span>
+    <span class="sec-note">1つだけ</span>
+  </div>
+  <div class="sec-hint">💡 テーマごとに質問12問が変わります。判定の仕組みは共通です</div>
+  <div class="grid" id="g-theme"></div>
+</div>
+
+<hr>
+
+<div class="sec">
+  <div class="sec-head">
+    <span class="tag tag-2">STEP 2</span>
+    <span class="sec-title">モチーフを選ぶ</span>
+    <span class="sec-note">1つだけ</span>
+  </div>
+  <div class="sec-hint">💡 同じタイプでも、モチーフを変えると別の名前で結果が出ます</div>
+  <div class="grid" id="g-motif"></div>
+</div>
+
+<hr>
+
+<div class="sec">
+  <div class="sec-head">
+    <span class="tag tag-4">STEP 3</span>
+    <span class="sec-title">占いを掛け合わせる</span>
+    <span class="sec-note">1つだけ</span>
+  </div>
+  <div class="sec-hint">💡 占いを選ぶと、診断で出たタイプに占いの結果を重ねて鑑定します。診断だけでよければ「掛け合わせない」のままで</div>
+  <div class="grid" id="g-fort"></div>
+</div>
+
+<hr>
+
+<div class="sec">
+  <div class="sec-head">
+    <span class="tag tag-3">STEP 4</span>
+    <span class="sec-title">深掘りMODを重ねる</span>
+  </div>
+  <div class="mod-bar">
+    <div class="mod-count">選択中：<span id="mc">0</span> / 22</div>
+    <button class="btn btn-sm" onclick="clearMods()">すべて解除</button>
+  </div>
+  <div class="grid" id="g-mod"></div>
+</div>
+
+<hr>
+
+<div class="sec">
+  <div class="sec-head">
+    <span class="tag tag-1">STEP 5</span>
+    <span class="sec-title">出力形式を選ぶ</span>
+    <span class="sec-note">1つだけ</span>
+  </div>
+  <div class="grid" id="g-out"></div>
+</div>
+
+<hr>
+
+<div class="sec">
+  <div class="out-head">
+    <div>
+      <div class="out-title">STEP 6 — 合成プロンプト</div>
+      <div class="out-sub">「コピー」→ Geminiのスキルの指示欄に貼り付け（通常のチャットに貼っても使えます）</div>
+    </div>
+    <button class="btn btn-copy" id="cbtn" onclick="copyText()">コピー</button>
+  </div>
+  <div class="out-box" id="out">← まずSTEP1で診断テーマを選んでください</div>
+  <div class="btn-group">
+    <button class="btn" onclick="resetAll()">🔄 最初からやり直す</button>
+  </div>
+</div>
+
+<div class="notice">
+  <p>🔒 このページはBrain購入者限定特典です</p>
+  <small>URLの第三者への共有・SNSへの公開はご遠慮ください</small>
+</div>
+<footer>
+  <p>Brain購入者限定 — 転載・再配布禁止</p>
+  <p style="font-size:11px;">本診断は独自に作成したもので、MBTI®および16Personalitiesとは関係ありません</p>
+</footer>
+
+</div>
+<script>
+const CODES=['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
+const KEYS=['戦略・独立心・長期視点','探究心・論理・好奇心','統率力・決断・目標達成','発想力・機転・議論好き','洞察・理想・静かな情熱','感受性・誠実・想像力','共感・励まし・人を導く力','情熱・自由・ひらめき','堅実・責任感・正確さ','献身・思いやり・忍耐','実行力・秩序・仕切る力','協調・気配り・面倒見','冷静・実践・器用さ','感性・穏やかさ・自分らしさ','行動力・度胸・瞬発力','明るさ・楽しさ・場を盛り上げる力'];
+const OPP={E:'I',I:'E',S:'N',N:'S',T:'F',F:'T',J:'P',P:'J'};
+
+// 質問の形式：[Aが示す記号, 場面, Aの文, Bの文]
+const THEMES=[
+ {n:'総合性格診断',i:'🧭',d:'ふだんの自分を16タイプで',intro:'ふだんの考え方や行動のクセ',q:[
+  ['E','休日の過ごし方は？','人と会って出かけると元気が出る','一人で静かに過ごすと元気が戻る'],
+  ['N','人の話を聞くとき、気になるのは？','全体のイメージやこれからの可能性','具体的な事実や手順'],
+  ['T','友人から悩みを相談されたら？','まず原因と解決策を考える','まず気持ちに寄り添う'],
+  ['P','旅行に行くなら？','行き先だけ決めて、あとは現地で考える','予定を細かく決めてから出発する'],
+  ['I','考えをまとめるときは？','一人で頭の中で整理してから話す','人に話しながら整理していく'],
+  ['S','新しいことを学ぶなら？','実例や体験から覚えたい','仕組みや理論から理解したい'],
+  ['F','大事なことを決めるときは？','関わる人の気持ちを優先する','筋が通っているかを優先する'],
+  ['J','締め切りのある作業は？','早めに終わらせておく','直前の集中力で仕上げる'],
+  ['E','初対面の人が多い集まりでは？','自分から話しかけにいく','話しかけられるのを待つ'],
+  ['N','心が向きやすいのは？','これから起こりうることを想像する','今ここにある現実を大事にする'],
+  ['T','意見が対立したときは？','正しいと思うことを率直に伝える','関係が壊れない伝え方を選ぶ'],
+  ['P','予定が急に変わったら？','むしろワクワクする','落ち着かない気持ちになる']]},
+ {n:'恋愛タイプ診断',i:'💕',d:'恋をしたときの自分を診断',intro:'恋愛の場面での考え方や行動のクセ',q:[
+  ['E','理想のデートは？','にぎやかな場所やイベントに出かける','二人きりで落ち着いて過ごす'],
+  ['N','惹かれやすいのは？','雰囲気や将来の可能性を感じる人','行動や実績で安心できる人'],
+  ['T','恋人とケンカしたら？','何が問題かを話し合って解決したい','まず気持ちを分かってほしい'],
+  ['P','デートの予定は？','その日の気分で決めたい','前もって決めておきたい'],
+  ['I','好きな気持ちは？','心の中で温めてから少しずつ伝える','すぐ言葉や態度に出る'],
+  ['S','愛情を感じるのは？','具体的な行動や日々の気づかい','言葉や二人だけの特別な意味'],
+  ['F','相手の直してほしい所は？','気持ちを考えて言い方を選ぶ','改善のためにはっきり伝える'],
+  ['J','交際の進め方は？','関係をはっきりさせ、先の見通しがほしい','流れに任せて自然に進めたい'],
+  ['E','恋の悩みができたら？','友達に話して発散する','一人でじっくり考える'],
+  ['N','相手の言葉は？','裏にある本心を読み取ろうとする','言われたとおりに受け取る'],
+  ['T','付き合う・別れるの決断は？','条件や現実を冷静に見て決める','自分の気持ちに従って決める'],
+  ['P','連絡の取り方は？','気が向いたときに自由に','ある程度決まったリズムで']]},
+ {n:'仕事・才能診断',i:'💼',d:'働き方と強みを診断',intro:'仕事や作業の場面での考え方や行動のクセ',q:[
+  ['E','力が出るのは？','人と話しながら進めるチーム作業','一人で集中できる作業'],
+  ['N','得意なのは？','新しいアイデアや企画を出すこと','決まったことを正確に形にすること'],
+  ['T','評価されてうれしいのは？','成果や能力','人柄や貢献への感謝'],
+  ['P','仕事の進め方は？','走りながら考えて柔軟に変える','計画を立てて順番どおりに進める'],
+  ['I','会議では？','考えがまとまってから発言する','思いついたらその場で発言する'],
+  ['S','指示を受けるなら？','具体的な手順を教えてほしい','目的だけ聞いて、やり方は任せてほしい'],
+  ['F','チームで大事なのは？','雰囲気と信頼関係','効率と結果'],
+  ['J','机やデータは？','整理してあり、すぐ取り出せる','散らかっていても自分では分かる'],
+  ['E','アイデアが浮かぶのは？','人と雑談しているとき','一人でいるとき'],
+  ['N','興味がわくのは？','まだ誰もやっていない方法','実績のある確実な方法'],
+  ['T','仲間がミスをしたら？','原因を指摘して再発を防ぐ','まずフォローして励ます'],
+  ['P','複数の仕事があるときは？','同時にあれこれ手をつける','一つずつ終わらせていく']]},
+ {n:'人間関係・友情診断',i:'🤝',d:'友達や周りとの関わり方',intro:'友人や周りの人との関わり方のクセ',q:[
+  ['E','友達との付き合い方は？','大勢でわいわい集まるのが好き','少人数でじっくり話すのが好き'],
+  ['N','友達との会話で楽しいのは？','夢や「もしも」の話','最近あった出来事の話'],
+  ['T','友達が間違っていると思ったら？','はっきり指摘する','傷つけないよう様子を見る'],
+  ['P','遊びの約束は？','当日のノリで決めたい','日時と場所を先に決めたい'],
+  ['I','人と長く一緒にいた後は？','一人になって休みたくなる','まだまだ話していたい'],
+  ['S','人を信頼するきっかけは？','約束を守るなど行動の積み重ね','価値観や考え方が通じ合う感覚'],
+  ['F','グループで意見が割れたら？','みんなが納得できる落としどころを探す','一番合理的な案を推す'],
+  ['J','幹事を任されたら？','早めに段取りを決めて共有する','直前に流れで決める'],
+  ['E','知らない人ばかりの場では？','すぐ輪に入っていける','慣れるまで時間がかかる'],
+  ['N','人を見るとき注目するのは？','その人の可能性や内面の奥','実際の言動や見た目の印象'],
+  ['T','相談に乗るときは？','客観的なアドバイスをする','共感して話を聞く'],
+  ['P','友達からの急な誘いは？','うれしい、すぐ行く','予定が狂うので困る']]},
+ {n:'お金・金運タイプ診断',i:'💰',d:'使い方・貯め方・稼ぎ方',intro:'お金の使い方・貯め方・稼ぎ方のクセ',q:[
+  ['E','お金を使って満足するのは？','人との食事やイベント','一人の趣味や自分の時間'],
+  ['N','お金を使うなら？','学びや挑戦など将来の可能性に','今の生活を確実に良くするものに'],
+  ['T','高い買い物をするときは？','性能や価格を比較して決める','気に入った気持ちを大事にする'],
+  ['P','買い物のしかたは？','その場の出会いで買うことが多い','買うものを決めてから行く'],
+  ['I','お金の悩みは？','自分で調べて一人で解決する','人に相談して意見を聞く'],
+  ['S','貯め方は？','コツコツ確実に積み立てたい','大きく増やせる方法を探したい'],
+  ['F','お金を使ってうれしいのは？','誰かに喜んでもらえたとき','自分の目標に近づいたとき'],
+  ['J','家計の管理は？','記録をつけて予算を決める','だいたいの感覚で把握する'],
+  ['E','稼ぐなら？','人と関わって人脈で広げる','一人で黙々とスキルで稼ぐ'],
+  ['N','お金の情報で気になるのは？','これから伸びそうな新しい流れ','実績のある定番の方法'],
+  ['T','人にお金を貸してと頼まれたら？','条件やリスクを考えて判断する','相手との関係を考えて判断する'],
+  ['P','臨時収入があったら？','思いついたことに使ってみる','使い道を計画してから使う']]},
+ {n:'推し活タイプ診断',i:'💜',d:'推しの応援スタイルを診断',intro:'推し（好きな人・作品・キャラクター）の応援のしかたのクセ',q:[
+  ['E','推し活の楽しみ方は？','仲間と一緒に盛り上がる','一人でじっくり味わう'],
+  ['N','推しの魅力は？','世界観や物語、秘めた可能性','顔・声・パフォーマンスなど目に見える所'],
+  ['T','推しの新作がいまいちだったら？','どこが良くなかったか冷静に分析する','それでも気持ちで応援する'],
+  ['P','グッズやチケットは？','その時の勢いで買う','予算と計画を立てて買う'],
+  ['I','推しへの想いは？','心の中で大切にしまっておく','周りに語って広めたい'],
+  ['S','推しの情報は？','出演や発売日など事実を正確に追う','言葉の裏の意味や今後を考察する'],
+  ['F','推しを好きな理由は？','人柄や生き方に心を動かされた','実力や才能がすごいと思った'],
+  ['J','推し活のスケジュールは？','予定を整理して計画的に動く','行けそうなら行く、で動く'],
+  ['E','イベント会場では？','周りのファンに話しかける','自分の世界で楽しむ'],
+  ['N','推しを見て考えるのは？','これからどうなっていくかの想像','今この瞬間の姿を目に焼きつける'],
+  ['T','推し活にかけるお金は？','費用対効果を考える','気持ちが動いたら惜しまない'],
+  ['P','新しい推しとの出会いは？','気になったらすぐ飛び込む','じっくり調べてから好きになる']]},
+ {n:'SNS・発信タイプ診断',i:'📱',d:'自分に合う発信スタイル',intro:'SNSや発信の場面での考え方や行動のクセ',q:[
+  ['E','発信のスタイルは？','コメントやライブで交流したい','作品や文章をじっくり作って出したい'],
+  ['N','投稿したいのは？','考えやアイデア、未来の話','体験したことや役立つ具体的な情報'],
+  ['T','投稿で大事にするのは？','正確さと役に立つこと','共感と気持ちが伝わること'],
+  ['P','投稿のタイミングは？','思いついたらすぐ出す','予定を決めて計画的に出す'],
+  ['I','発信するときは？','一人で考えを練ってから出す','人と話す感覚で気軽に出す'],
+  ['S','伸ばすために見るのは？','数字やデータ、うまくいった実例','流行の先や新しい切り口'],
+  ['F','批判的なコメントが来たら？','相手の気持ちを考えて丁寧に返す','事実をもとに冷静に反論する'],
+  ['J','アカウントの方針は？','テーマと世界観を決めて統一する','その時々で好きなことを載せる'],
+  ['E','フォロワーとの関係は？','積極的に絡んで仲良くなる','適度な距離を保つ'],
+  ['N','ネタを思いつくのは？','ふとしたひらめきや連想から','実際の経験や観察から'],
+  ['T','人の投稿を見るときは？','構成や工夫を分析する','感情が動くかどうかで見る'],
+  ['P','新しい機能やSNSが出たら？','とりあえず試してみる','様子を見てから始める']]},
+ {n:'学び・成長タイプ診断',i:'📚',d:'伸びる学び方を診断',intro:'学び方や成長のしかたのクセ',q:[
+  ['E','学ぶなら？','仲間や講座で人と一緒に','本や動画で一人で'],
+  ['N','興味がわくのは？','仕組みや「なぜそうなるか」','すぐ使える実用的な方法'],
+  ['T','うまくいかないときは？','原因を分析してやり方を変える','励ましや応援があると頑張れる'],
+  ['P','勉強の進め方は？','気になる所からあちこち手をつける','計画表を作って順番に進める'],
+  ['I','理解を深めるには？','一人で考える時間が必要','人に説明すると整理できる'],
+  ['S','覚えやすいのは？','手を動かして実際にやってみる','全体像やイメージをつかむ'],
+  ['F','続けられる理由は？','誰かの役に立てる、喜ばれるから','自分の能力が上がるのが面白いから'],
+  ['J','目標は？','期限と達成基準を決める','大まかな方向だけ決める'],
+  ['E','分からないことは？','すぐ人に聞く','まず自分で調べる'],
+  ['N','新しい分野では？','自分なりのやり方を試したい','まず基本どおりにやりたい'],
+  ['T','先生や教材を選ぶ基準は？','内容が論理的で質が高いか','人柄や雰囲気が合うか'],
+  ['P','途中で別のことに興味が出たら？','そっちもやってみる','今のものを終えてからにする']]},
+ {n:'癒やし・ストレス診断',i:'🌿',d:'疲れ方と回復のしかた',intro:'疲れたときや休むときの過ごし方のクセ',q:[
+  ['E','疲れたときは？','誰かと会って話すと回復する','一人で静かにすると回復する'],
+  ['N','リラックスするのは？','空想や物語の世界にひたる','お風呂や食事など体で感じること'],
+  ['T','嫌なことがあったら？','何が問題だったか整理する','気持ちを誰かに受け止めてほしい'],
+  ['P','休日の予定は？','起きてから気分で決める','前日までに決めておく'],
+  ['I','ストレスを感じたら？','自分の中で静かに消化する','誰かに話して吐き出す'],
+  ['S','癒やされる場所は？','慣れ親しんだいつもの場所','行ったことのない新しい場所'],
+  ['F','疲れの原因になりやすいのは？','人間関係のぎくしゃく','非効率や理不尽なこと'],
+  ['J','落ち着くのは？','部屋や予定が整っているとき','何にも縛られていないとき'],
+  ['E','気分転換は？','外に出てにぎやかな所へ','家でゆっくり'],
+  ['N','眠る前に考えるのは？','これからのことや色々な想像','今日あったことの振り返り'],
+  ['T','自分を立て直すには？','対策を考えて行動する','気持ちが落ち着くのを待つ'],
+  ['P','旅先でのんびりするなら？','何も決めずに気ままに','行きたい所をリストにして']]},
+ {n:'失恋・復縁タイプ診断',i:'💔',d:'別れのあとの自分を診断',intro:'別れや失恋のあとの考え方や行動のクセ',q:[
+  ['E','失恋した直後は？','友達に会って話を聞いてもらう','一人でこもって気持ちを整理する'],
+  ['N','別れた相手のことは？','「もしあの時…」と色々な可能性を考える','実際にあった出来事を思い返す'],
+  ['T','別れの原因は？','何が問題だったか冷静に分析する','お互いの気持ちのすれ違いを思う'],
+  ['P','元恋人への連絡は？','思い立ったら送ってしまう','時期と内容を考えてから送る'],
+  ['I','つらい気持ちは？','誰にも言わず自分の中で抱える','言葉にして外に出す'],
+  ['S','復縁を考える根拠は？','相手の実際の言葉や行動','二人の縁や直感的な感覚'],
+  ['F','相手が悪かったとしても？','相手の事情や気持ちを思いやる','けじめとして筋を通してほしい'],
+  ['J','立ち直るために？','期限を決めて気持ちに区切りをつける','時間に任せて自然に癒えるのを待つ'],
+  ['E','新しい出会いには？','積極的に出かけて探す','自然に訪れるのを待つ'],
+  ['N','相手のSNSを見たら？','投稿の意味を深読みしてしまう','見たままの事実として受け取る'],
+  ['T','復縁するかの判断は？','うまくいく見込みがあるかで決める','まだ好きかどうかで決める'],
+  ['P','再会の機会があったら？','その場の流れに任せる','話すことを準備しておく']]},
+ {n:'結婚・婚活タイプ診断',i:'💍',d:'結婚観と相手選びを診断',intro:'結婚やパートナー選びの場面での考え方や行動のクセ',q:[
+  ['E','出会いを探すなら？','パーティーや紹介など人の集まる場へ','アプリなどで一対一でじっくり'],
+  ['N','結婚相手に求めるのは？','夢を語り合い、成長し合える関係','生活が安定する堅実な関係'],
+  ['T','相手を選ぶ決め手は？','条件や価値観が合理的に合うか','一緒にいて心が満たされるか'],
+  ['P','結婚の時期は？','流れとタイミングに任せたい','何歳までにと決めて動きたい'],
+  ['I','結婚後の時間は？','一人の時間も必ずほしい','できるだけ一緒に過ごしたい'],
+  ['S','結婚生活で大事なのは？','家事やお金など日々の現実','二人の理想やこれからのビジョン'],
+  ['F','相手の家族とは？','気持ちよく付き合えるよう気を配る','必要な範囲で割り切って付き合う'],
+  ['J','結婚の準備は？','やることを一覧にして進める','その都度考えて進める'],
+  ['E','理想の家庭は？','人が集まるにぎやかな家','静かで落ち着ける家'],
+  ['N','相手に惹かれるのは？','独特の感性や面白い考え方','誠実さや生活力'],
+  ['T','二人で大きな決断をするときは？','良い点と悪い点を並べて話す','お互いの気持ちを確かめ合う'],
+  ['P','結婚後の暮らしは？','変化を楽しみながら柔軟に','決めたルールで安定して']]},
+ {n:'副業・起業タイプ診断',i:'💹',d:'自分に合う稼ぎ方を診断',intro:'副業やビジネスに取り組むときの考え方や行動のクセ',q:[
+  ['E','稼ぎ方として惹かれるのは？','人と会う・話す・つながる仕事','一人で作る・書く・調べる仕事'],
+  ['N','ビジネスのネタは？','まだ世の中にない新しい切り口','すでに需要が確かめられているもの'],
+  ['T','商品を作るとき大事にするのは？','仕組みと数字で成果が出ること','お客さんの気持ちに寄り添うこと'],
+  ['P','始め方は？','まず出してみて直しながら進める','準備を整えてから始める'],
+  ['I','作業するなら？','一人で集中できる環境','仲間とやり取りしながら'],
+  ['S','学ぶなら？','手順どおりに再現できるノウハウ','応用がきく考え方や原理'],
+  ['F','お客さんに選ばれたい理由は？','人柄や想いに共感してもらえる','実力や実績を認めてもらえる'],
+  ['J','作業の時間は？','曜日と時間を決めて習慣にする','やる気が出たときに一気にやる'],
+  ['E','集客は？','ライブ配信や交流で広げる','記事やコンテンツをためて広げる'],
+  ['N','興味があるのは？','数年先を見すえた大きな構想','今月の売上を作る具体策'],
+  ['T','値段を決めるときは？','相場と利益から計算する','相手が払いやすいかを考える'],
+  ['P','うまくいかないときは？','別のやり方にすぐ切り替える','決めた方法をやり切る']]}
+];
+// 表示順（需要の高い順）。並べ替えたいときはこの順番を変える
+const T_ORDER=['恋愛タイプ診断','失恋・復縁タイプ診断','結婚・婚活タイプ診断','総合性格診断','副業・起業タイプ診断','仕事・才能診断','お金・金運タイプ診断','人間関係・友情診断','癒やし・ストレス診断','推し活タイプ診断','SNS・発信タイプ診断','学び・成長タイプ診断'];
+THEMES.sort((a,b)=>T_ORDER.indexOf(a.n)-T_ORDER.indexOf(b.n));
+
+// t はCODESと同じ順番の16個
+const MOTIFS=[
+ {n:'職業',i:'⚔️',d:'物語の世界の職業で',t:['軍師','錬金術師','船長','発明家','占星術師','吟遊詩人','指揮者','冒険者','記録官','薬草師','騎士団長','宿屋の主人','鍛冶職人','画家','探検家','踊り子']},
+ {n:'果物',i:'🍑',d:'フルーツにたとえて',t:['ぶどう','ざくろ','パイナップル','キウイ','いちじく','桃','りんご','マンゴー','梨','みかん','グレープフルーツ','バナナ','レモン','ブルーベリー','スイカ','いちご']},
+ {n:'動物',i:'🦊',d:'動物にたとえて',t:['フクロウ','猫','ライオン','キツネ','オオカミ','シカ','イルカ','カワウソ','ビーバー','ペンギン','シェパード','ゾウ','ヒョウ','ウサギ','チーター','インコ']},
+ {n:'スイーツ',i:'🍰',d:'スイーツにたとえて',t:['ビターチョコ','ティラミス','ザッハトルテ','パチパチキャンディ','練り切り','マカロン','ショートケーキ','パフェ','カステラ','プリン','チーズケーキ','ドーナツ','コーヒーゼリー','ミルクレープ','チュロス','クレープ']},
+ {n:'宝石',i:'💎',d:'宝石・天然石にたとえて',t:['アメジスト','ラピスラズリ','ダイヤモンド','オパール','ムーンストーン','ローズクォーツ','サファイア','シトリン','オニキス','パール','ルビー','ガーネット','水晶','アクアマリン','タイガーアイ','ペリドット']},
+ {n:'花',i:'🌸',d:'花にたとえて',t:['リンドウ','スミレ','バラ','アネモネ','睡蓮','かすみ草','桜','ひまわり','菊','すずらん','百合','チューリップ','椿','コスモス','ハイビスカス','ガーベラ']},
+ {n:'天体',i:'🌌',d:'星や天体にたとえて',t:['北極星','星雲','太陽','彗星','三日月','流れ星','一番星','天の川','土星','地球','木星','満月','冥王星','オーロラ','火星','金星']},
+ {n:'飲み物',i:'☕',d:'ドリンクにたとえて',t:['ブラックコーヒー','烏龍茶','赤ワイン','ジンジャーエール','ハーブティー','ミルクティー','ココア','クリームソーダ','緑茶','ホットミルク','エスプレッソ','カフェラテ','炭酸水','抹茶ラテ','コーラ','ミックスジュース']},
+ {n:'色',i:'🎨',d:'カラーにたとえて',t:['ネイビー','藍色','ゴールド','オレンジ','ラベンダー','ミントグリーン','コーラルピンク','イエロー','グレー','ベージュ','ロイヤルブルー','ピンク','シルバー','ターコイズ','レッド','マゼンタ']},
+ {n:'タロット',i:'🃏',d:'大アルカナのカードで',t:['隠者','魔術師','皇帝','運命の輪','女教皇','月','法王','愚者','正義','女帝','戦車','恋人','節制','星','力','太陽']},
+ {n:'前世',i:'🔮',d:'前世の姿にたとえて',t:['城の建築家','天文学者','一国の王','旅の商人','神殿の巫女','森の詩人','人々を導く聖職者','旅芸人','城の門番','修道院の癒やし手','将軍','市場の女将','狩人','染め物職人','海賊','宮廷の舞姫']}
+];
+const M_ORDER=['タロット','前世','宝石','花','動物','職業','天体','果物','スイーツ','飲み物','色'];
+MOTIFS.sort((a,b)=>M_ORDER.indexOf(a.n)-M_ORDER.indexOf(b.n));
+
+const MODS=[
+ {n:'恋愛傾向MOD',i:'💘',d:'恋のパターンと長続きのコツ',t:'【MOD: 恋愛傾向】判定したタイプをもとに、恋に落ちるパターン・愛情表現のしかた・恋愛でつまずきやすい点・長続きのコツを解説してください。'},
+ {n:'相性MOD',i:'👫',d:'気になる相手との相性',t:'【MOD: 相性】気になる相手のタイプコードを知っているか聞いてください。知らない場合は、相手のふだんの様子について4つの軸を1問ずつ質問して推定し、推定であることを明記してください。そのうえで、惹かれ合う点・すれ違いやすい点・うまくいく接し方を、軸の違いを根拠に解説してください。'},
+ {n:'適職・働き方MOD',i:'🎯',d:'向いている仕事と環境',t:'【MOD: 適職・働き方】タイプの強みが活きる職種の例を3つ、力を出しやすい環境、避けたほうがよい働き方を解説してください。'},
+ {n:'取扱説明書MOD',i:'📖',d:'自分のトリセツを作る',t:'【MOD: 取扱説明書】「◯◯さんの取扱説明書」として、喜ぶこと・苦手なこと・元気がないときのサイン・周りの人にお願いしたい接し方を、箇条書きでまとめてください。'},
+ {n:'ストレスと回復MOD',i:'🌙',d:'疲れやすい場面と回復法',t:'【MOD: ストレスと回復】このタイプが疲れやすい場面を3つと、タイプに合った回復のしかたを3つ、具体的に伝えてください。医療的な助言はしないでください。'},
+ {n:'お金との付き合い方MOD',i:'💰',d:'使い方・貯め方のクセ',t:'【MOD: お金】このタイプのお金の使い方のクセ、貯めやすくなる工夫、収入を伸ばしやすい方向性を解説してください。特定の投資や金融商品はすすめないでください。'},
+ {n:'人間関係MOD',i:'🤝',d:'付き合い方と伝え方のコツ',t:'【MOD: 人間関係】このタイプが誤解されやすい点、相性のよい関わり方、苦手なタイプの人への伝え方のコツを解説してください。'},
+ {n:'隠れた才能MOD',i:'💎',d:'まだ気づいていない強み',t:'【MOD: 隠れた才能】強さが60%未満だった軸と、反対側の記号に答えた質問に注目し、本人がまだ気づいていない才能や伸びしろを2〜3個伝えてください。'},
+ {n:'開運アクションMOD',i:'✨',d:'これから3か月のテーマ',t:'【MOD: 開運アクション】タイプの強みを活かす「これから3か月のテーマ」を1つと、今日からできる開運アクションを3つ提案してください。未来の出来事を断定せず、行動のヒントとして伝えてください。'},
+ {n:'SNS発信スタイルMOD',i:'📣',d:'向いている発信のしかた',t:'【MOD: SNS発信スタイル】このタイプに向いているSNSの発信スタイル、続けやすい投稿ネタを5つ、無理なく続けるコツを伝えてください。'},
+ {n:'結婚・パートナーMOD',i:'💍',d:'長く続く関係の築き方',t:'【MOD: 結婚・パートナー】このタイプが長く一緒にいて心地よい相手の特徴、結婚や同棲で起こりやすいすれ違い、二人の関係を育てるコツを解説してください。'},
+ {n:'推し活MOD',i:'💜',d:'自分に合う推し方',t:'【MOD: 推し活】このタイプに合った推し活の楽しみ方、ハマりやすい推しの傾向、推し疲れを防ぐコツを楽しく伝えてください。'},
+ {n:'家族・親子MOD',i:'🏠',d:'家族との心地よい距離感',t:'【MOD: 家族・親子】このタイプが家族の中で担いやすい役割、家族とぶつかりやすい場面、心地よい距離感の作り方を、責めない言葉でやさしく伝えてください。'},
+ {n:'成長課題MOD',i:'🌱',d:'次の一歩と伸ばし方',t:'【MOD: 成長課題】このタイプがつまずきやすい課題を2つ挙げ、それぞれについて無理なく取り組める小さな一歩を具体的に提案してください。弱点としてではなく伸びしろとして伝えてください。'},
+ {n:'キャッチコピーMOD',i:'🏷️',d:'自己紹介文を作る',t:'【MOD: キャッチコピー】このタイプと本人の答えをもとに、本人を表すキャッチコピーを3案と、SNSのプロフィールに使える80字程度の自己紹介文を1つ作ってください。'},
+ {n:'復縁・元恋人MOD',i:'💔',d:'別れのパターンと次の一手',t:'【MOD: 復縁・元恋人】このタイプが別れに至りやすいパターン、別れたあとにやりがちなNG行動、連絡を取る前に整えておきたいこと、関係をやり直すなら変えるべき点を解説してください。相手の気持ちや復縁できるかどうかは断定せず、本人が取れる行動に絞って伝えてください。'},
+ {n:'片思い成就MOD',i:'🌸',d:'自分らしいアプローチ法',t:'【MOD: 片思い成就】このタイプのアプローチの強み、やりがちな空回り、距離を縮めるための具体的な行動を3つ伝えてください。相手の気持ちは断定しないでください。'},
+ {n:'複雑な恋MOD',i:'🌹',d:'苦しい恋との向き合い方',t:'【MOD: 複雑な恋】人に相談しにくい恋愛について、批判も後押しもせず寄り添う姿勢で、このタイプが苦しくなりやすいパターン、自分を守るための考え方、自分の本心に気づくための問いを3つ伝えてください。'},
+ {n:'副業・起業MOD',i:'💹',d:'向いている稼ぎ方の型',t:'【MOD: 副業・起業】このタイプに向いている副業・ビジネスのジャンルを3つ、合っている稼ぎ方の型（発信型・制作型・対面型など）、続かなくなる原因と対策を解説してください。収入を保証する表現は使わないでください。'},
+ {n:'HSP・繊細さんMOD',i:'🌙',d:'繊細さを強みに変える',t:'【MOD: HSP・繊細さん】繊細で疲れやすい人に向けて、やさしい言葉で、このタイプの感受性が強みになる場面、消耗しやすい場面、人との境界線の引き方を伝えてください。HSPかどうかの判定はしないでください。'},
+ {n:'前世・魂の物語MOD',i:'🔮',d:'タイプから読む前世の物語',t:'【MOD: 前世・魂の物語】エンターテインメントとして、このタイプの性質から想像される「前世の物語」を300字程度で語り、そこから今世へのメッセージを伝えてください。冒頭に「これはタイプをもとにした物語です」と一言添えてください。'},
+ {n:'引き寄せMOD',i:'🌠',d:'願いを叶える習慣づくり',t:'【MOD: 引き寄せ】このタイプが願いを叶えやすくなる行動習慣を3つ、手放すとよい思い込みを1つ、毎日唱えられるアファメーションを3つ提案してください。結果を保証する表現は使わないでください。'}
+];
+const D_ORDER=['復縁・元恋人MOD','片思い成就MOD','恋愛傾向MOD','相性MOD','結婚・パートナーMOD','複雑な恋MOD','副業・起業MOD','適職・働き方MOD','お金との付き合い方MOD','取扱説明書MOD','HSP・繊細さんMOD','ストレスと回復MOD','人間関係MOD','家族・親子MOD','前世・魂の物語MOD','引き寄せMOD','開運アクションMOD','隠れた才能MOD','成長課題MOD','推し活MOD','SNS発信スタイルMOD','キャッチコピーMOD'];
+MODS.sort((a,b)=>D_ORDER.indexOf(a.n)-D_ORDER.indexOf(b.n));
+
+const OUTS=[
+ {n:'通常',i:'💬',d:'自然な会話形式',t:''},
+ {n:'診断書形式',i:'📜',d:'スクショ映えする診断書',t:`【出力形式: 診断書】結果は次の形式で出力してください。
+━━━━━━━━━━━━━━━━━━
+✦ タイプ診断書 ✦
+━━━━━━━━━━━━━━━━━━
+お名前：◯◯様
+あなたのタイプ：【名前】（コード）
+【📊 4つの軸】（軸ごとの結果と強さ%）
+【🌟 性格の核】（150字程度）
+【💪 強み】（3つ）
+【⚠️ 気をつけたい点】（2つ）
+【💌 メッセージ】（100字程度）
+━━━━━━━━━━━━━━━━━━`},
+ {n:'SNSシェア用',i:'📱',d:'X・Instagram・LINE用',t:`【出力形式: SNSシェア用】通常の結果を伝えたあと、次の3つも出力してください。
+【X投稿用】140字以内。タイプ名と特徴を一言で。最後に問いかけを入れる。
+【Instagram用キャプション】300字程度。冒頭で引きつけ、特徴を3つ箇条書き。ハッシュタグを5〜8個。
+【LINEで友達に送る用】150字程度。親しみやすい口調で結果を紹介し、「あなたもやってみて」と誘う。`}
+];
+
+// ── 干支どうぶつ占い（オリジナル60キャラ）──
+// 生まれた日の干支（60通り）を暦から計算し、十二支の動物×五行の冠で60キャラにする
+const ANIMALS=[['ネズミ','機転・情報通・コツコツ積み上げる'],['ウシ','粘り強さ・誠実・マイペース'],['トラ','勇気・決断力・親分肌'],['ウサギ','愛嬌・気配り・平和主義'],['龍','理想の高さ・カリスマ・スケールの大きさ'],['ヘビ','洞察力・探究心・一途さ'],['ウマ','行動力・明るさ・自由'],['ヒツジ','思いやり・協調性・仲間思い'],['サル','器用さ・ユーモア・頭の回転'],['トリ','美意識・几帳面さ・先を読む力'],['イヌ','忠実さ・正義感・守る力'],['イノシシ','まっすぐさ・情熱・やり抜く力']];
+const ELEMS=[['森の','成長・向上心・のびやかさ'],['炎の','情熱・表現力・華やかさ'],['大地の','安定・包容力・信頼'],['鋼の','意志の強さ・決断・美学'],['水辺の','柔軟さ・知恵・感受性']];
+// 日付→日の干支の番号（0〜59）。ユリウス通日から計算
+function dayIdx(y,m,d){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;const j=d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;return (j+49)%60;}
+function charName(n){return ELEMS[Math.floor((n%10)/2)][0]+ANIMALS[n%12][0];}
+const Y_FROM=1930,Y_TO=2035;
+function animalHow(){
+  let ys=[];for(let y=Y_FROM;y<=Y_TO;y++)ys.push(y+':'+dayIdx(y-1,12,31));
+  let yl=[];for(let i=0;i<ys.length;i+=10)yl.push(ys.slice(i,i+10).join(' '));
+  let cs=[];for(let n=0;n<60;n++)cs.push(n+':'+charName(n));
+  let cl=[];for(let i=0;i<cs.length;i+=6)cl.push(cs.slice(i,i+6).join(' '));
+  return `次の手順で60タイプの動物キャラを割り出す。必ず計算の過程を見せ、表にない数字や名前を作らない。
+　(a) 通算日数＝「月の数」＋生まれた日。月の数：1月=0／2月=31／3月=59／4月=90／5月=120／6月=151／7月=181／8月=212／9月=243／10月=273／11月=304／12月=334。生まれ年が4で割り切れる年で、かつ3月以降の生まれなら、さらに1を足す。
+　(b) 番号＝（生まれ年の「年の数」＋通算日数）を60で割った余り。
+　(c) 番号を「キャラ対応表」で引く。${Y_FROM}〜${Y_TO}年以外の生まれは、この表では割り出せないと伝える。
+　(d) キャラの性質は「冠の性質」と「動物の性質」を合わせて読む。
+
+〈年の数（西暦:数）〉
+${yl.join('\n')}
+
+〈キャラ対応表（番号:キャラ）〉
+${cl.join('\n')}
+
+〈冠の性質〉
+${ELEMS.map(e=>e[0]+'：'+e[1]).join('／')}
+
+〈動物の性質〉
+${ANIMALS.map(a=>a[0]+'：'+a[1]).join('／')}`;
+}
+
+// 占いの掛け合わせ：ask=ユーザーに聞くこと, how=占いの手順
+const FORTS=[
+ {n:'タロット占い',i:'🃏',d:'3枚引きで流れを読む',ask:'今いちばん気になっていることを一言で聞く。',how:'タロットを3枚引く（過去・現在・未来）。78枚の中から偏りなく選び、カード名と正位置・逆位置を明示して読む。'},
+ {n:'西洋占星術',i:'⭐',d:'太陽星座と重ねて読む',ask:'生年月日を聞く。',how:'生年月日から太陽星座を特定し、その星座の性質と今の時期のテーマを読む。月星座やアセンダントは出生時刻と正確な計算が必要なので、ユーザーが自分で知っている場合だけ使う。'},
+ {n:'数秘術',i:'🔢',d:'運命数と重ねて読む',ask:'生年月日を聞く。',how:'生年月日の数字を1桁ずつすべて足し、1桁になるまで繰り返して運命数を出す（途中で11・22・33になったらそのまま使う）。計算の過程を見せてから、その数の意味を読む。'},
+ {n:'干支どうぶつ占い',i:'🐾',d:'60タイプの動物キャラで',ask:'生年月日を聞く。',how:animalHow},
+ {n:'九星気学',i:'🧭',d:'本命星と重ねて読む',ask:'生年月日を聞く。',how:'本命星を求める。西暦の各桁を足して1桁にし、11からその数を引く（結果が10以上なら9を引く）。1月1日〜2月3日生まれは前年の西暦で計算する。2月3日・4日生まれは年の境目のため、どちらの可能性もあると伝える。計算の過程を見せてから、本命星の性質と今年のテーマを読む。方位の吉凶は扱わない。'},
+ {n:'四柱推命',i:'🀄',d:'干支・命式と重ねて読む',ask:'生年月日を聞く。あわせて、自分の命式や日干を知っているかを聞く。',how:'ユーザーが命式や日干を知っている場合はそれを使って読む。知らない場合は、正確な命式には万年暦での算出が必要なことを正直に伝え、生まれ年の干支（年柱。2月3日以前生まれは前年）だけをもとに読む。命式を推測で作らない。'},
+ {n:'血液型占い',i:'🩸',d:'血液型の傾向と比べる',ask:'血液型を聞く。',how:'その血液型について一般に言われる性格の傾向を、お楽しみとして紹介する。'},
+ {n:'風水',i:'🏮',d:'タイプに合う部屋の整え方',ask:'住まいの間取りや玄関の向きと、上げたい運（恋愛運・金運・健康運など）を聞く。',how:'聞いた住まいの情報をもとに、上げたい運のための整え方を読む。提案は、このタイプの性格で無理なく続けられるものを3つに絞る。'},
+ {n:'オラクルカード',i:'🌟',d:'今必要なメッセージを1枚',ask:'今どんなことについてメッセージがほしいかを聞く。',how:'オラクルカードを1枚引き、カードの言葉とその意味をやさしく伝える。'}
+];
+
+// おすすめ：t=テーマ, m=モチーフ, f=占い, d=MOD, o=出力形式（0通常 1診断書 2SNS）
+const RECS=[
+ {t:'失恋・復縁タイプ診断',m:'タロット',f:'タロット占い',d:['復縁・元恋人MOD','恋愛傾向MOD','開運アクションMOD'],o:0},
+ {t:'恋愛タイプ診断',m:'花',f:'西洋占星術',d:['片思い成就MOD','恋愛傾向MOD','相性MOD'],o:0},
+ {t:'結婚・婚活タイプ診断',m:'宝石',f:'数秘術',d:['結婚・パートナーMOD','相性MOD'],o:0},
+ {t:'副業・起業タイプ診断',m:'職業',f:'九星気学',d:['副業・起業MOD','お金との付き合い方MOD','SNS発信スタイルMOD'],o:0},
+ {t:'総合性格診断',m:'前世',f:'数秘術',d:['取扱説明書MOD','前世・魂の物語MOD','隠れた才能MOD'],o:1},
+ {t:'癒やし・ストレス診断',m:'天体',f:'オラクルカード',d:['HSP・繊細さんMOD','ストレスと回復MOD'],o:0},
+ {t:'SNS・発信タイプ診断',m:'動物',d:['SNS発信スタイルMOD','キャッチコピーMOD'],o:2}
+];
+
+const FORT_NONE={n:'掛け合わせない',i:'🚫',d:'診断だけで結果を出す'};
+let st=null,sm=0,so=0,sf=null;
+const sd=new Set();
+
+function rec(i){
+  const r=RECS[i];
+  st=THEMES.findIndex(x=>x.n===r.t);sm=MOTIFS.findIndex(x=>x.n===r.m);so=r.o;sd.clear();
+  sf=r.f?FORTS.findIndex(x=>x.n===r.f):null;if(sf<0)sf=null;
+  r.d.forEach(n=>{const k=MODS.findIndex(x=>x.n===n);if(k>=0)sd.add(k);});
+  render();
+  document.getElementById('out').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function grid(id,list,isOn,cls,click){
+  const g=document.getElementById(id);g.innerHTML='';
+  list.forEach((x,i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='card'+(isOn(i)?' '+cls:'');
+    b.setAttribute('aria-pressed',isOn(i)?'true':'false');
+    b.innerHTML='<div class="card-icon">'+x.i+'</div><div class="card-name">'+x.n+'</div><div class="card-desc">'+x.d+'</div>';
+    b.onclick=()=>{click(i);render();};
+    g.appendChild(b);
+  });
+}
+
+function build(){
+  const th=THEMES[st],mo=MOTIFS[sm];
+  const qs=th.q.map((q,i)=>`Q${i+1}　${q[1]}\nA：${q[2]}\nB：${q[3]}`).join('\n\n');
+  const key=th.q.map((q,i)=>`Q${i+1} A=${q[0]} B=${OPP[q[0]]}`).join('／');
+  const types=CODES.map((c,i)=>`${c}：${mo.t[i]}（${KEYS[i]}）`).join('\n');
+  let r=`あなたは「16タイプ診断」の診断士です。${th.intro}から、ユーザーを16タイプのどれかに判定し、「${mo.n}」にたとえて結果を伝えます。以下のルールを必ず守ってください。
+
+【進め方】
+1. 最初にお名前（ニックネーム）を聞く。
+2. 下の12問を番号順に、1回に1問だけ出す。質問文と選択肢の文は変えない。
+3. 毎回、答え方を添える：「1=Aにとても近い／2=どちらかといえばA／3=どちらかといえばB／4=Bにとても近い」
+4. 1〜4以外の答えが来たら採点せず、同じ質問をもう一度出す。
+5. 12問すべてに答えが出るまで、結果や予想を言わない。名前・話し方・会話の印象からタイプを推測しない。判定に使うのは12問の答えだけ。
+
+【質問】
+${qs}
+
+【採点ルール（ユーザーには見せない）】
+・答え1→Aの記号に2点、2→Aの記号に1点、3→Bの記号に1点、4→Bの記号に2点。
+・各質問のAとBの記号：${key}
+・E/I、S/N、T/F、J/Pの4つの軸ごとに点を合計し、点の高い記号を採用する。
+・同点の場合は、その軸の3問のうち、選ばれた回数が多い側の記号を採用する。
+・強さ(%)＝採用した記号の点÷その軸の合計点×100（四捨五入）。
+・結果を出す前に、12問の答えと各軸の合計を一覧にして検算する（一覧は見せない）。
+
+【軸の意味】
+E 外向：人や外の世界と関わることで元気になる／I 内向：一人の時間で元気を取り戻す
+S 現実：事実・経験・具体的なことを重視する／N 直観：可能性・ひらめき・全体像を重視する
+T 思考：筋道や公平さで判断する／F 感情：人の気持ちや調和で判断する
+J 計画：決めて整えて進めたい／P 柔軟：状況に合わせて自由に進めたい
+
+【タイプ一覧（コード：${mo.n}の名前（特徴））】
+${types}
+
+【結果の伝え方】
+1. 最初に「◯◯さんは【${mo.n}の名前】タイプ（コード）です」と伝える。
+2. 4つの軸の結果と強さ(%)を一覧で見せる。
+3. そのタイプの核となる性格、強みを3つ、気をつけたい点を2つ解説する。なぜその${mo.n}にたとえられるのかも一言添える。
+4. 解説の根拠は「軸の意味」「タイプ一覧の特徴」と本人の答えだけにする。本人の答えを1〜2個引用して、なぜそう判定したかを説明する。
+5. 強さが60%未満の軸は「両方の面を持っている」と伝える。
+6. タイプに優劣はつけず、前向きな言葉で伝える。未来の出来事の断定や、病気・心の不調の診断はしない。
+7. 最後に「ほかに知りたいことはありますか？」と聞く。`;
+  if(sf!==null){const f=FORTS[sf];r+=`
+
+【占いとの掛け合わせ: ${f.n}】タイプの結果を伝えたあと、次の手順で占いを重ねてください。
+1. ${f.ask}答えが来るまで占いを始めない。
+2. ${typeof f.how==='function'?f.how():f.how}
+3. 掛け合わせ鑑定をする。タイプは「生まれ持った性格の傾向」、占いは「今の運気や流れ」として扱い、次の3つを伝える。
+　①タイプと占いが重なる点（いちばんの強み）
+　②タイプと占いが食い違う点（意外な一面や、今の課題）
+　③今の時期に意識するとよい行動を3つ
+4. 占いで得た情報はタイプの判定には使わない。計算できないことや分からないことは作らず、「分からない」と正直に伝える。未来の出来事は断定しない。`;}
+  if(sd.size>0)r+='\n\n【深掘り】'+(sf!==null?'掛け合わせ鑑定のあと、タイプと占いの両方を踏まえて、':'結果を伝えたあと、')+'続けて以下も解説してください。\n\n'+[...sd].sort((a,b)=>a-b).map(i=>MODS[i].t).join('\n\n');
+  if(OUTS[so].t)r+='\n\n'+OUTS[so].t;
+  return r;
+}
+
+function render(){
+  grid('g-theme',THEMES,i=>st===i,'a1',i=>{st=st===i?null:i;});
+  grid('g-motif',MOTIFS,i=>sm===i,'a2',i=>{sm=i;});
+  grid('g-fort',[FORT_NONE,...FORTS],i=>i===0?sf===null:sf===i-1,'a4',i=>{sf=i===0?null:i-1;});
+  grid('g-mod',MODS,i=>sd.has(i),'a3',i=>{sd.has(i)?sd.delete(i):sd.add(i);});
+  grid('g-out',OUTS,i=>so===i,'a1',i=>{so=i;});
+  document.getElementById('mc').textContent=sd.size;
+  const o=document.getElementById('out');
+  if(st===null){o.textContent='← まずSTEP1で診断テーマを選んでください';o.classList.remove('has');return;}
+  o.textContent=build();o.classList.add('has');
+}
+
+function clearMods(){sd.clear();render();}
+function resetAll(){st=null;sm=0;so=0;sf=null;sd.clear();render();}
+
+function copyText(){
+  const o=document.getElementById('out');
+  if(!o.classList.contains('has'))return;
+  const done=()=>{const b=document.getElementById('cbtn');b.textContent='✓ コピー完了';b.classList.add('ok');setTimeout(()=>{b.textContent='コピー';b.classList.remove('ok');},2500);};
+  const fallback=()=>{const r=document.createRange();r.selectNodeContents(o);const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');done();};
+  if(navigator.clipboard)navigator.clipboard.writeText(o.textContent).then(done).catch(fallback);else fallback();
+}
+
+render();
+</script>
+</body>
+</html>
